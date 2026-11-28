@@ -126,6 +126,9 @@ collections:
             fields:
               - { label: "URL用ID（変更しない）", name: slug, widget: string }
               - { label: 店舗名, name: name, widget: string }
+              - { label: "ページ名（地域と業種を入れる。空欄なら店舗名）", name: seoTitle, widget: string, required: false }
+              - { label: "店名の別表記", name: alternateNames, widget: list, required: false, field: { label: 別表記, name: a, widget: string } }
+              - { label: "業種（検索向け）", name: schemaType, widget: select, options: [Bakery, Restaurant, Store] }
               - { label: 種別, name: type, widget: string }
               - { label: キャッチコピー, name: tagline, widget: string }
               - { label: ロゴ, name: logo, widget: image }
@@ -136,12 +139,18 @@ collections:
               - { label: "地図の検索ワード", name: mapQuery, widget: string }
               - { label: 電話番号, name: tel, widget: string }
               - { label: "Instagram のURL（空欄なら店舗ページはクリスベーカリー共通のアカウントを表示）", name: instagram, widget: string, required: false }
-              - label: 営業時間・定休日などの情報
+              - { label: "営業する曜日", name: openDays, widget: select, multiple: true, required: false, options: [月, 火, 水, 木, 金, 土, 日] }
+              - { label: "開店時刻（例 11:00）", name: opens, widget: string, required: false }
+              - { label: "閉店時刻（例 16:00）", name: closes, widget: string, required: false }
+              - { label: "緯度（Googleマップからコピー）", name: latitude, widget: string, required: false }
+              - { label: "経度", name: longitude, widget: string, required: false }
+              - { label: "掲載ページのURL（Instagram・食べログなど）", name: profiles, widget: list, required: false, field: { label: URL, name: u, widget: string } }
+              - label: "営業時間・定休日などの情報（営業時間・定休日の内容を空欄にすると、上の欄から自動表示）"
                 name: info
                 widget: list
                 fields:
                   - { label: 項目名, name: label, widget: string }
-                  - { label: 内容, name: value, widget: string }
+                  - { label: 内容, name: value, widget: string, required: false }
               - { label: 紹介文, name: description, widget: text }
               - { label: 注意書き, name: notes, widget: list, required: false, field: { label: 注意書き, name: n, widget: string } }
   - name: menu

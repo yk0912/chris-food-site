@@ -10,11 +10,11 @@
       "info": [
         {
           "label": "営業時間",
-          "value": "11:00〜16:00"
+          "value": ""
         },
         {
           "label": "定休日",
-          "value": "月曜日"
+          "value": ""
         },
         {
           "label": "駐車場",
@@ -30,13 +30,35 @@
       "address": "東京都武蔵野市緑町2-4-38 おおやまハイツ1階",
       "type": "食パンのお店",
       "tel": "0422-27-6111",
-      "description": "角食パンをはじめ、ふすま食パン、フレーバー食パン、塩バターパンなどを焼き上げています。ショートニング・マーガリン・白砂糖は使いません。"
+      "description": "角食パンをはじめ、ふすま食パン、フレーバー食パン、塩バターパンなどを焼き上げています。ショートニング・マーガリン・白砂糖は使いません。",
+      "seoTitle": "武蔵野市緑町の食パン専門店 クリスベーカリー武蔵野店",
+      "schemaType": "Bakery",
+      "alternateNames": [
+        "クリスベーカリー 武蔵野店"
+      ],
+      "openDays": [
+        "火",
+        "水",
+        "木",
+        "金",
+        "土",
+        "日"
+      ],
+      "opens": "11:00",
+      "closes": "16:00",
+      "latitude": "",
+      "longitude": "",
+      "profiles": [
+        "https://www.instagram.com/chrisbakery_musashino/",
+        "https://www.facebook.com/chrisbakery.jp/",
+        "https://tabelog.com/tokyo/A1320/A132002/13272300/"
+      ]
     },
     {
       "notes": [
         "営業時間・定休日は変更になる場合がございます。ご来店前に店舗へご確認ください。"
       ],
-      "postal": "",
+      "postal": "〒183-0023",
       "logo": "/uploads/logos/ckun-sandwich.png",
       "name": "し～くんのサンドイッチ屋さん",
       "slug": "ckun-sandwich",
@@ -48,7 +70,7 @@
         },
         {
           "label": "営業時間",
-          "value": "10:00〜20:00"
+          "value": ""
         },
         {
           "label": "定休日",
@@ -67,7 +89,30 @@
       "type": "サンドイッチ専門店",
       "tel": "070-8599-1784",
       "instagram": "https://www.instagram.com/ckuns_sandwich_fuchu/",
-      "description": "自家製のたまごサラダやツナ、メンチカツなど、具材までこだわったサンドイッチ専門店です。"
+      "description": "自家製のたまごサラダやツナ、メンチカツなど、具材までこだわったサンドイッチ専門店です。",
+      "seoTitle": "府中駅南口のサンドイッチ専門店 し～くんのサンドイッチ屋さん",
+      "schemaType": "Restaurant",
+      "alternateNames": [
+        "しーくんのサンドイッチ屋さん",
+        "し〜くんのサンドイッチ屋さん"
+      ],
+      "openDays": [
+        "月",
+        "火",
+        "水",
+        "木",
+        "金",
+        "土",
+        "日"
+      ],
+      "opens": "10:00",
+      "closes": "20:00",
+      "latitude": "",
+      "longitude": "",
+      "profiles": [
+        "https://www.instagram.com/ckuns_sandwich_fuchu/",
+        "https://tabelog.com/tokyo/A1326/A132602/13260293/"
+      ]
     },
     {
       "notes": [
@@ -108,7 +153,16 @@
       "address": "東京都武蔵野市吉祥寺北町3-3-1 成蹊大学 11号館",
       "type": "無人販売所",
       "tel": "0422-27-6111",
-      "description": "成蹊大学11号館にある無人販売所です。毎日11時に商品を入れ替えています。"
+      "description": "成蹊大学11号館にある無人販売所です。毎日11時に商品を入れ替えています。",
+      "seoTitle": "",
+      "schemaType": "Store",
+      "alternateNames": [],
+      "openDays": [],
+      "opens": "",
+      "closes": "",
+      "latitude": "",
+      "longitude": "",
+      "profiles": []
     }
   ]
 }

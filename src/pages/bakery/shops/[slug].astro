@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const { shop } = Astro.props;
 const cats = menu.categories.filter((c) => c.shops.includes(shop.slug));
 ---
-<Base title={`${shop.name}`} description={`${shop.name}（${shop.address}）の営業時間・アクセス・取扱商品のご案内。${shop.tagline}`} image={shop.photo}>
+<Base title={shop.seoTitle || shop.name} description={`${shop.name}（${shop.address}）の営業時間・アクセス・取扱商品のご案内。${shop.tagline}`} image={shop.photo}>
   <PageHero theme="bakery" title={shop.name} eyebrow={shop.type} lead={shop.tagline} crumbs={[{ label: 'ベーカリー事業', href: '/bakery/' }, { label: '店舗一覧', href: '/bakery/shops/' }, { label: shop.name }]} />
   <BakerySubNav />
   <div class="bakery-theme">
