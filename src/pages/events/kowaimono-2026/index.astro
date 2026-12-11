@@ -88,6 +88,19 @@ const OG_IMAGE = 'https://chrisbakery.jp/uploads/shops/sandwich.jpg';
       .coupon[data-state="closed"] .ticket{filter:grayscale(.85);opacity:.75}
       .coupon[data-state="closed"] .ticket::after{content:"終了";position:absolute;right:16px;top:16px;transform:rotate(8deg);border:3px solid #8f473d;color:#8f473d;font-weight:800;font-size:22px;letter-spacing:.1em;padding:0 14px;border-radius:6px;background:#fffdf7cc}
       .today[hidden]{display:none}
+      .offer .limit{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:0 14px;font-size:15px}
+      /* 使用済み */
+      .use{margin-top:14px;border-top:1px dashed #d9cbb4;padding-top:14px}
+      .use .btn{margin:4px}
+      .use .use-warn{border:3px solid var(--red);background:#fff4f2;border-radius:12px;padding:14px 10px}
+      .use .use-warn p{font-size:14px;color:#8f2f27;margin:0 0 10px}
+      .use .use-warn strong{font-size:16px}
+      .use p{margin:0 0 6px;font-size:13px}
+      .use .use-note{font-size:11px;color:#7a746a;margin:6px 0 0}
+      .use[hidden],#use-confirm[hidden],#use-start[hidden]{display:none}
+      .coupon[data-state="used"] .state{background:#ece8e1;color:#8f473d}
+      .coupon[data-state="used"] .ticket{filter:grayscale(.85);opacity:.8}
+      .coupon[data-state="used"] .ticket::after{content:"使用済み";position:absolute;left:8px;top:-18px;transform:rotate(8deg);border:3px solid #8f473d;color:#8f473d;font-weight:800;font-size:22px;padding:0 12px;border-radius:6px;background:#fffdf7cc}
 
       /* おすすめ商品 */
       .products{max-width:960px;margin:0 auto;padding:54px 20px 20px;text-align:center}
@@ -162,16 +175,26 @@ const OG_IMAGE = 'https://chrisbakery.jp/uploads/shops/sandwich.jpg';
           <div class="ticket">
             <img class="ghost" src="/events/kowaimono-2026/assets/event-ghost.png" alt="" aria-hidden="true" width="240" height="219" loading="lazy" />
             <span class="tag">イベント参加者限定</span>
-            <div class="offer">お好きなサンドイッチ１点<strong>２０％OFF</strong></div>
+            <div class="offer">お好きなサンドイッチ１点<strong>２０％OFF</strong><span class="limit">おひと家族様１点限り</span></div>
             <p class="state" id="coupon-state" role="status" aria-live="polite">有効期間：<span class="nb">２０２６年１２月１１日</span>〜<span class="nb">１２月３０日</span></p>
             <p class="today" id="coupon-today" hidden></p>
             <dl class="terms">
               <div><dt>有効期間</dt><dd><span class="nb">２０２６年１２月１１日</span>〜<span class="nb">１２月３０日</span></dd></div>
-              <div><dt>ご利用回数</dt><dd>期間中、お一人様１回限りです。</dd></div>
-              <div><dt>ご利用方法</dt><dd>お会計前に、このクーポン画面をスタッフへご提示ください。</dd></div>
+              <div><dt>ご利用回数</dt><dd>期間中、おひと家族様１回限り・１点です。</dd></div>
+              <div><dt>ご利用方法</dt><dd>お会計前に、このクーポン画面をスタッフへご提示のうえ、スタッフの前で「クーポンを使用する」ボタンを押してください。</dd></div>
               <div><dt>ご利用条件</dt><dd>他の割引との併用はできません。会員登録は不要で、最低購入金額の条件もありません。</dd></div>
-              <div><dt>親子でご来店</dt><dd>親子でご来店の場合も、お一人様につき１点ご利用いただけます。</dd></div>
+              <div><dt>ご家族</dt><dd>ご家族でご来店の場合も、おひと家族様で１点のみご利用いただけます。</dd></div>
             </dl>
+            <!-- 使用済み操作（利用期間中だけ表示）。記録はこの端末の中だけに残し、個人情報は扱わない -->
+            <div class="use" id="coupon-use" hidden>
+              <button type="button" class="btn outline" id="use-start">クーポンを使用する</button>
+              <div id="use-confirm" class="use-warn" role="alertdialog" aria-labelledby="use-warn-text" hidden>
+                <p id="use-warn-text"><strong>押すと使用済みになり、使えなくなります。<br />よろしいでしょうか？</strong><br />押し間違いであっても、利用不可となります。</p>
+                <button type="button" class="btn" id="use-yes">はい、使用済みにする</button>
+                <button type="button" class="btn outline" id="use-no">いいえ、戻る</button>
+              </div>
+              <p class="use-note">お会計の際に、スタッフの前で押してください。</p>
+            </div>
           </div>
         </div>
       </section>
@@ -180,7 +203,7 @@ const OG_IMAGE = 'https://chrisbakery.jp/uploads/shops/sandwich.jpg';
       <section class="products">
         <p class="eyebrow">SANDWICH</p>
         <h2>毎日食べたくなる、<br />できたてサンドイッチ。</h2>
-        <p class="lead">{shop.description}クーポンはお好きなサンドイッチ１点にお使いいただけます。</p>
+        <p class="lead">{shop.description}クーポンは、おひと家族様につき、お好きなサンドイッチ１点にお使いいただけます。</p>
         <div class="grid">
           {sandwiches.map((i: any) => (
             <article class="card">
@@ -247,7 +270,46 @@ const OG_IMAGE = 'https://chrisbakery.jp/uploads/shops/sandwich.jpg';
         } else {
           box.setAttribute('data-state', 'active');
           state.textContent = 'ご利用いただけます。お会計前に、この画面をスタッフへご提示ください。';
-          if (label) { label.hidden = false; label.textContent = '本日の日付（日本時間）：' + zen(p[0]) + '年' + zen(+p[1]) + '月' + zen(+p[2]) + '日（' + wd.replace(/[（）()]/g, '') + '）'; }
+
+          var KEY = 'kowaimono-2026-used';
+          var use = document.getElementById('coupon-use');
+          var start = document.getElementById('use-start');
+          var confirmBox = document.getElementById('use-confirm');
+          var timer = null;
+          var stamp = function (d) {
+            return zen(new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d)).replace(/\//, '月').replace(' ', '日 ').replace(':', '：');
+          };
+          var showUsed = function (iso) {
+            if (timer) clearInterval(timer);
+            box.setAttribute('data-state', 'used');
+            state.textContent = 'このクーポンは使用済みです（利用日時：' + stamp(new Date(iso)) + '）';
+            if (label) label.hidden = true;
+            if (use) use.hidden = true;
+          };
+
+          var saved = null;
+          try { saved = localStorage.getItem(KEY); } catch (e) {}
+          if (saved) { showUsed(saved); return; }
+
+          // 秒まで動く時計（保存したスクリーンショットと見分けるため）
+          var dateText = '現在（日本時間）：' + zen(p[0]) + '年' + zen(+p[1]) + '月' + zen(+p[2]) + '日（' + wd.replace(/[（）()]/g, '') + '）';
+          var tick = function () {
+            if (!label) return;
+            var t = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+            label.textContent = dateText + ' ' + zen(t).replace(/:/g, '：');
+          };
+          if (label) { label.hidden = false; tick(); timer = setInterval(tick, 1000); }
+
+          if (!use) return;
+          use.hidden = false;
+          var ask = function (on) { confirmBox.hidden = !on; start.hidden = on; };
+          start.addEventListener('click', function () { ask(true); });
+          document.getElementById('use-no').addEventListener('click', function () { ask(false); });
+          document.getElementById('use-yes').addEventListener('click', function () {
+            var iso = new Date().toISOString();
+            try { localStorage.setItem(KEY, iso); } catch (e) {}
+            showUsed(iso);
+          });
         }
       })();
     </script>
