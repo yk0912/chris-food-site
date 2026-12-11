@@ -96,7 +96,7 @@ const OG_IMAGE = 'https://chrisbakery.jp/uploads/shops/sandwich.jpg';
       .use .use-warn p{font-size:14px;color:#8f2f27;margin:0 0 10px}
       .use .use-warn strong{font-size:16px}
       .use p{margin:0 0 6px;font-size:13px}
-      .use .use-note{font-size:11px;color:#7a746a;margin:6px 0 0}
+      .use .use-note{font-size:14px;font-weight:700;color:var(--red);margin:8px 0 0}
       .use[hidden],#use-confirm[hidden],#use-start[hidden]{display:none}
       .coupon[data-state="used"] .state{background:#ece8e1;color:#8f473d}
       .coupon[data-state="used"] .ticket{filter:grayscale(.85);opacity:.8}
@@ -181,7 +181,7 @@ const OG_IMAGE = 'https://chrisbakery.jp/uploads/shops/sandwich.jpg';
             <dl class="terms">
               <div><dt>有効期間</dt><dd><span class="nb">２０２６年１２月１１日</span>〜<span class="nb">１２月３０日</span></dd></div>
               <div><dt>ご利用回数</dt><dd>期間中、おひと家族様１回限り・１点です。</dd></div>
-              <div><dt>ご利用方法</dt><dd>お会計前に、このクーポン画面をスタッフへご提示のうえ、スタッフの前で「クーポンを使用する」ボタンを押してください。</dd></div>
+              <div><dt>ご利用方法</dt><dd>お会計前に、このクーポン画面をスタッフへご提示のうえ、「クーポンを使用する」ボタンを押してください。当店のスタッフが見ている前で押したものだけが有効です。</dd></div>
               <div><dt>ご利用条件</dt><dd>他の割引との併用はできません。会員登録は不要で、最低購入金額の条件もありません。</dd></div>
               <div><dt>ご家族</dt><dd>ご家族でご来店の場合も、おひと家族様で１点のみご利用いただけます。</dd></div>
             </dl>
@@ -189,11 +189,11 @@ const OG_IMAGE = 'https://chrisbakery.jp/uploads/shops/sandwich.jpg';
             <div class="use" id="coupon-use" hidden>
               <button type="button" class="btn outline" id="use-start">クーポンを使用する</button>
               <div id="use-confirm" class="use-warn" role="alertdialog" aria-labelledby="use-warn-text" hidden>
-                <p id="use-warn-text"><strong>押すと使用済みになり、使えなくなります。<br />よろしいでしょうか？</strong><br />押し間違いであっても、利用不可となります。</p>
+                <p id="use-warn-text"><strong>押すと使用済みになり、使えなくなります。<br />よろしいでしょうか？</strong><br />押し間違いであっても、利用不可となります。<br /><strong>当店のスタッフが見ている前で押したものだけが有効です。</strong></p>
                 <button type="button" class="btn" id="use-yes">はい、使用済みにする</button>
                 <button type="button" class="btn outline" id="use-no">いいえ、戻る</button>
               </div>
-              <p class="use-note">お会計の際に、スタッフの前で押してください。</p>
+              <p class="use-note">当店のスタッフが見ている前で押したものだけが有効です。</p>
             </div>
           </div>
         </div>
